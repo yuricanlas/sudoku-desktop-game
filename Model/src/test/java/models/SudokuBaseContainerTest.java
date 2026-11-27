@@ -1,9 +1,13 @@
 package models;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
+import sudoku.model.models.SudokuColumn;
 import sudoku.model.models.SudokuField;
 import sudoku.model.models.SudokuRow;
 
@@ -122,5 +126,18 @@ public class SudokuBaseContainerTest {
         assertNotSame(row, clone);
         assertFalse(row.equals(clone));
         assertNotEquals(row.hashCode(), clone.hashCode());
+    }
+
+    // Custom Made Test
+    @Test
+    void testColumnUnique(){
+        SudokuColumn column = new SudokuColumn();
+        SudokuField[] fields = column.getFields();
+
+        for (int i = 0; i < fields.length; i++) {
+            fields[i].setValue(i + 1);
+        }
+
+        assertTrue(column.verify());
     }
 }
